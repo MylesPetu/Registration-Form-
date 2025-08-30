@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI tool training</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome (for icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      background: url("C:/Users/DELL/OneDrive/Desktop/download (4).jpg") no-repeat center center/cover;
+      height: 100vh;
+      color: #f1f1f1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .landing {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      border-radius: 12px;
+      max-width: 700px;
+    }
+
+    .landing h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .landing p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    #registerBtn {
+      padding: 12px 25px;
+      font-size: 1rem;
+      background: #5947ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    #registerBtn:hover {
+      background: #e84118;
+    }
+
+    /* Overlay */
+    #overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 999;
+    }
+
+    /* Card */
+    .card {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: #fff;
+      color: #333;
+      padding: 30px;
+      border-radius: 12px;
+      z-index: 1000;
+      width: 400px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .card.show {
+      display: block;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+    }
+
+    .card label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .card input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .card button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background: #2729ae;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .card button:hover {
+      background: #219150;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #666;
+      cursor: pointer;
+    }
+
+    /* Dialog Box */
+    .dialog {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      z-index: 2000;
+      width: 300px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .dialog h3 {
+      margin-bottom: 10px;
+    }
+
+    .dialog .close {
+      top: 8px; right: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Section -->
+  <div class="landing">
+    <h1>
+    <i class="fa-solid fa-desktop"></i>  Don't Get Replaced. Get Amplified. 
+    </h1>
+    <p>Your AI Co-Pilot is Waiting. Learn How to Fly.</p>
+    <p>Stop watching the AI revolution from the sidelines. Learn the practical prompts, workflows, and ethical strategies to make AI your most indispensable ally.</p>
+    <p>Click the button below to resgister.</p>
+    <p>Dont Miss it be there.</p>
+    <button id="registerBtn">Register Now</button>
+  </div>
+
+  <!-- Overlay -->
+  <div id="overlay"></div>
+
+  <!-- Registration Form Card -->
+  <div class="card" id="registrationCard">
+    <span class="close" id="closeCard">&times;</span>
+    <h2>Event Registration</h2>
+    <form id="registrationForm">
+      <label>First Name:</label>
+      <input type="text" required>
+
+      <label>Last Name:</label>
+      <input type="text" required>
+
+      <label>State:</label>
+      <input type="text" required>
+
+      <label>Phone Number:</label>
+      <input type="tel" required>
+
+      <label>Address:</label>
+      <input type="text" required>
+
+      <label>Date of Birth:</label>
+      <input type="date" id="dob" required>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- Dialog Box -->
+  <div class="dialog" id="dialogBox">
+    <span class="close" id="closeDialog">&times;</span>
+    <h3 id="dialogMessage"></h3>
+  </div>
+
+  <script>
+    const registerBtn = document.getElementById("registerBtn");
+    const overlay = document.getElementById("overlay");
+    const card = document.getElementById("registrationCard");
+    const closeCard = document.getElementById("closeCard");
+    const form = document.getElementById("registrationForm");
+    const dialogBox = document.getElementById("dialogBox");
+    const dialogMessage = document.getElementById("dialogMessage");
+    const closeDialog = document.getElementById("closeDialog");
+
+    // Open form
+    registerBtn.addEventListener("click", () => {
+      overlay.style.display = "block";
+      card.classList.add("show");
+    });
+
+    // Close form
+    closeCard.addEventListener("click", () => {
+      overlay.style.display = "none";
+      card.classList.remove("show");
+    });
+
+    overlay.addEventListener("click", () => {
+      overlay.style.display = "none";
+      card.classList.remove("show");
+    });
+
+    // Handle form submission
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      const dob = new Date(document.getElementById("dob").value);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+
+      overlay.style.display = "block";
+      dialogBox.style.display = "block";
+
+      if (age > 25) {
+        dialogMessage.textContent = "You are above the age limit for this training.";
+      } else if (age >= 18 && age <= 25) {
+        dialogMessage.textContent = "Your registration is successful.";
+      } else {
+        dialogMessage.textContent = "You are below the eligible age.";
+      }
+
+      // Hide form when showing dialog
+      card.classList.remove("show");
+    });
+
+    // Close dialog
+    closeDialog.addEventListener("click", () => {
+      overlay.style.display = "none";
+      dialogBox.style.display = "none";
+    });
+  </script>
+</body>
+</html>
